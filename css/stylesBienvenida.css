@@ -1,0 +1,171 @@
+/* Variables de color consistentes con el resto de la app */
+:root {
+    --primary-color: #65b89a;
+    /* Verde principal */
+    --secondary-color: #a8dacd;
+    /* Verde claro */
+    --text-color-dark: #3b4a54;
+    /* Usar un color oscuro consistente */
+    --text-color-light: #6a747c;
+    /* Gris más suave */
+    --bg-color: #f0fdf9;
+    /* Fondo muy claro */
+    --white-color: #ffffff;
+    --border-color: #e0e0e0;
+    --accent-color: #ff6f61;
+    /* Color de acento */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', 'Arial', sans-serif;
+}
+
+body {
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f0f0f0;
+}
+
+/* Contenedor principal de la pantalla móvil */
+.screen-container {
+    width: 375px;
+    height: 812px;
+    background-color: var(--white-color);
+    border-radius: 30px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+
+    /* AJUSTE CLAVE PARA EL CENTRADO VERTICAL */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    /* Centra el contenido a lo largo del eje vertical (de arriba a abajo) */
+    align-items: center;
+    /* Centra el contenido a lo largo del eje horizontal */
+
+    overflow-y: auto;
+    position: relative;
+    color: var(--text-color-dark);
+}
+
+/* Área del Logo (Header) */
+.logo-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--bg-color);
+    padding: 50px 0 30px;
+    flex-shrink: 0;
+    width: 100%;
+    /* Asegura que ocupe todo el ancho */
+}
+
+.app-logo-image {
+    width: 150px;
+    height: auto;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+}
+
+/* Contenido principal */
+.main-content {
+    /* Eliminamos flex-grow: 1 para que ocupe solo el espacio que necesita, permitiendo el centrado */
+    display: flex;
+    flex-direction: column;
+    padding: 0 30px;
+    align-items: flex-start;
+    /* Mantiene el contenido alineado a la izquierda */
+    width: 100%;
+}
+
+/* Estilo específico para el título de bienvenida */
+.main-content h1 {
+    font-size: 32px;
+    color: var(--text-color-dark);
+    margin-top: 0;
+    /* Eliminamos el margen superior que rompía el centrado */
+    margin-bottom: 20px;
+    font-weight: 800;
+    line-height: 1.1;
+    text-align: left;
+    width: 100%;
+}
+
+.app-name {
+    color: var(--primary-color);
+}
+
+.description {
+    font-size: 16px;
+    color: var(--text-color-light);
+    margin-bottom: 25px;
+    line-height: 1.5;
+    text-align: left;
+    font-weight: 500;
+}
+
+/* Lista de Características */
+.feature-list {
+    width: 100%;
+    margin-bottom: 30px;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 15px;
+    color: var(--text-color-dark);
+    font-weight: 600;
+}
+
+.feature-icon {
+    color: var(--primary-color);
+    font-size: 20px;
+    margin-right: 10px;
+}
+
+/* Pie de Página (Footer) para el botón */
+.welcome-footer {
+    padding: 0 30px 40px;
+    width: 100%;
+    text-align: center;
+    flex-shrink: 0;
+    margin-top: 20px;
+    /* Añadimos un pequeño margen para separar del contenido */
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: var(--white-color);
+    border: none;
+    border-radius: 12px;
+    padding: 18px 40px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.1s;
+    width: 100%;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+    margin-bottom: 15px;
+}
+
+.btn-primary:hover {
+    background: #509a80;
+    transform: translateY(-1px);
+}
+
+.skip-link {
+    font-size: 14px;
+    color: var(--text-color-light);
+}
+
+.skip-link a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+}

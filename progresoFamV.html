@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reto Familiar - Visualizador</title>
+    <link rel="stylesheet" href="css/stylesProgresoFamilia.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+    <div class="pantalla reto-container">
+        <span class="material-icons arrow-up">keyboard_arrow_up</span>
+        
+        <div class="progreso-circulo">
+            <div class="porcentaje-circulo">
+                0%
+            </div>
+        </div>
+
+        <section class="calendar-section">
+            <div class="calendar-header">
+                <i class="fas fa-chevron-left prev-month"></i>
+                <h2 id="current-month-year">Noviembre 2024</h2>
+                <i class="fas fa-chevron-right next-month"></i>
+            </div>
+
+            <div class="calendar-days">
+                <div>DOM</div>
+                <div>LUN</div>
+                <div>MAR</div>
+                <div>MIÉ</div>
+                <div>JUE</div>
+                <div>VIE</div>
+                <div>SÁB</div>
+            </div>
+
+            <div class="calendar-dates" id="calendar-dates">
+                </div>
+        </section>
+
+        <section class="tasks-section solo-lectura" id="tasks-section-visualizador">
+            <div class="tasks-header">
+                <h3>Tareas para el <span id="selected-date-display">...</span></h3>
+                <div id="add-task-btn" style="width: 35px; height: 35px;"></div> 
+            </div>
+            
+            <ul id="task-list" class="task-list"></ul>
+
+            <p id="no-tasks-message" class="no-tasks-message" style="display: none;">No hay tareas pendientes.</p>
+        </section>
+        
+        <p class="frase-final">
+            ¡Sigue así! ¡Cada paso cuenta!
+        </p>
+
+        <nav class="nav-bar">
+            <a href="inicio.html"><i class="fas fa-home nav-icon"></i></a>
+            <a href="recompensas.html"><i class="far fa-clipboard nav-icon"></i></a>
+            <a href="perfil.html"><i class="far fa-user nav-icon"></i></a>
+            <a href="#"><i class="fas fa-chart-bar nav-icon active"></i></a>
+            <a href="foro.html"><i class="far fa-lightbulb nav-icon"></i></a>
+        </nav>
+    </div>
+
+    <script src="js/scriptProgFamV.js"></script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+/* Variables de color consistentes con el resto de la app */
+:root {
+    --color-fondo-app: #f4f6f9;
+    --color-tarjeta-fondo: #ffffff;
+    --color-texto-principal: #3b4a54;
+    --color-texto-secundario: #888;
+    --color-primario-verde: #65b89a;
+    --color-verde-claro: #e0f0eb;
+    --color-fondo-pantalla: #f0f2ef;
+    --color-claro: #ffffff;
+    --color-gris-claro: #e0e0e0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', Arial, sans-serif;
+}
+
+body {
+    background-color: var(--color-gris-claro);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 1rem 0;
+}
+
+/* Simulación de Pantalla Móvil */
+.mobile-screen {
+    width: 375px; 
+    height: 812px; 
+    background-color: var(--color-fondo-pantalla);
+    border-radius: 35px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    display: flex; 
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Contenedor principal */
+.join-family-container {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 0 30px;
+    text-align: center;
+}
+
+.user-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    margin-bottom: 20px;
+}
+
+.main-title {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--color-texto-principal);
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    font-size: 18px;
+    color: var(--color-texto-secundario);
+    margin-bottom: 25px;
+}
+
+/* Caja del código de familia */
+.family-code-box {
+    background-color: var(--color-verde-claro);
+    border-radius: 15px;
+    padding: 20px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px; /* Más espacio antes del botón */
+}
+
+.code-text {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--color-texto-principal);
+    letter-spacing: 1px;
+}
+
+.code-icons i {
+    color: var(--color-texto-secundario);
+    font-size: 16px;
+    cursor: pointer;
+    margin-left: 15px;
+}
+
+/* Botón de acción */
+.action-button {
+    width: 100%;
+    padding: 18px;
+    background-color: var(--color-primario-verde);
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    text-decoration: none;
+    display: block;
+    text-align: center;
+}
+
+.action-button:hover {
+    background-color: #55a285;
+}
+
+/* SE HAN ELIMINADO LOS ESTILOS DE LA BARRA DE NAVEGACIÓN */

@@ -1,0 +1,348 @@
+:root {
+    --color-fondo-app: #f4f6f9;
+    --color-tarjeta-fondo: #ffffff;
+    --color-texto-principal: #333333;
+    --color-texto-secundario: #888;
+    --color-primario-verde: #65b89a; /* Color de acción/éxito (AHORA ACTIVO) */
+    --color-secundario-azul: #5da0c3; /* Color de información */
+    --color-terciario-rojo: #dc6c7a; /* Color de reto/cuidado */
+    --color-sombra: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+    /* Variables para la barra de navegación */
+    --color-claro: #ffffff;
+    --color-gris-claro: #e0e0e0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #e0e0e0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* ------------------------------------
+   Simulación de Pantalla Móvil (AJUSTADO PARA LA NAV BAR)
+   ------------------------------------ */
+.mobile-screen {
+    width: 375px; 
+    height: 812px; 
+    background-color: var(--color-fondo-app);
+    border-radius: 35px;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.2);
+    /* CLAVES PARA LA BARRA DE NAVEGACIÓN FIJA */
+    display: flex; 
+    flex-direction: column; /* Apila el contenido verticalmente */
+    overflow-y: auto; 
+    overflow-x: hidden;
+}
+
+/* ------------------------------------
+   Encabezado y Banner 
+   ------------------------------------ */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 25px 0;
+    flex-shrink: 0;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+}
+
+.user-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    margin-right: 10px;
+    background-color: #ccc; 
+    border: 1px solid #fff;
+}
+
+.app-title {
+    font-weight: bold;
+    color: var(--color-texto-principal);
+    font-size: 16px;
+}
+
+.settings-icon {
+    font-size: 20px;
+    color: var(--color-texto-principal);
+    opacity: 0.7;
+}
+
+.banner-section {
+    padding: 20px 25px;
+    margin-top: 15px;
+    flex-shrink: 0;
+}
+
+.banner-title {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--color-texto-principal);
+    margin-bottom: 5px;
+}
+
+.banner-subtitle {
+    font-size: 14px;
+    color: var(--color-texto-secundario);
+}
+
+/* ------------------------------------
+   Contenedor de Grid de Tarjetas (AJUSTADO PARA LA NAV BAR)
+   ------------------------------------ */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    padding: 25px;
+    /* Permite que ocupe el espacio central y empuje la nav bar al fondo */
+    flex-grow: 1; 
+    padding-bottom: 20px;
+}
+
+.card {
+    background-color: var(--color-tarjeta-fondo);
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: var(--color-sombra);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+.card-icon {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.card-title {
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--color-texto-principal);
+    margin: 5px 0;
+}
+
+.card-text {
+    font-size: 12px;
+    color: var(--color-texto-secundario);
+}
+
+/* ------------------------------------
+   Estilos de la Barra de Navegación
+   ------------------------------------ */
+.nav-bar {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 10px 0;
+    background-color: var(--color-claro);
+    border-top: 1px solid var(--color-gris-claro);
+    margin-top: auto;
+    width: 100%;
+    flex-shrink: 0; 
+    position: sticky; 
+    bottom: 0;
+    z-index: 50; 
+    border-bottom-left-radius: 35px;
+    border-bottom-right-radius: 35px;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.nav-icon {
+    font-size: 24px; /* Ajustado para mejor look móvil */
+    color: var(--color-gris-claro); 
+    cursor: pointer;
+    padding: 5px;
+    transition: color 0.2s;
+}
+
+/* COLOR ACTIVO CAMBIADO A VERDE */
+.nav-icon.active {
+    color: var(--color-primario-verde); 
+}
+
+.nav-bar a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.nav-bar a i{
+    cursor: pointer;
+}
+
+/* ------------------------------------
+   Estilos del Modal (Vista Detallada)
+   ------------------------------------ */
+.modal-container {
+    display: none; 
+    position: fixed;
+    z-index: 100;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.4);
+    backdrop-filter: blur(2px);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: var(--color-tarjeta-fondo);
+    margin: 15% auto;
+    padding: 20px;
+    border-radius: 15px;
+    width: 85%;
+    max-width: 350px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+    position: relative;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.close-btn {
+    color: var(--color-texto-secundario);
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    position: absolute;
+    top: 10px;
+    right: 20px;
+}
+
+.modal-body {
+    padding-top: 10px;
+}
+
+/* Estilos específicos para el contenido inyectado (simulando imagen 1) */
+.modal-body h2 {
+    font-size: 22px;
+    color: var(--color-texto-principal);
+    margin-bottom: 10px;
+}
+
+.modal-body p {
+    font-size: 15px;
+    color: var(--color-texto-secundario);
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.modal-body .consejo-accion {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.modal-body .consejo-accion button {
+    padding: 10px 25px;
+    border: none;
+    border-radius: 25px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+/* Colores de los botones de acción del modal */
+.modal-body button.green { background-color: var(--color-primario-verde); }
+.modal-body button.blue { background-color: var(--color-secundario-azul); }
+.modal-body button.red { background-color: var(--color-terciario-rojo); }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ... (Todo tu CSS existente va aquí) ... */
+
+
+/* ------------------------------------
+ Simulación de Pantalla Móvil (AJUSTADO PARA LA NAV BAR)
+ ------------------------------------ */
+.mobile-screen {
+    width: 375px; 
+    height: 812px; 
+    background-color: var(--color-fondo-app);
+    border-radius: 35px;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.2);
+    display: flex; 
+    flex-direction: column;
+    overflow-y: auto; 
+    overflow-x: hidden;
+    position: relative; /* AÑADIDO: Para posicionar el banner de publicidad dentro */
+}
+
+/* ------------------------------------
+ Contenedor de Grid de Tarjetas (AJUSTADO PARA LA NAV BAR)
+ ------------------------------------ */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    padding: 25px;
+    flex-grow: 1; 
+    /* AÑADIDO: Espacio extra para que el scroll no quede tapado por la publicidad y la nav-bar */
+    padding-bottom: 120px; 
+}
+
+
+/* ... (El resto de tu CSS va aquí) ... */
+
+
+/* ======================================= */
+/* == ESTILOS PARA PUBLICIDAD AÑADIDOS === */
+/* ======================================= */
+.ad-container {
+    position: absolute; /* Se posiciona relativo al .mobile-screen */
+    bottom: 54px; /* Lo ubica justo encima de la barra de navegación */
+    left: 0;
+    width: 100%;
+    background-color: rgba(20, 20, 20, 0.95); /* Fondo oscuro */
+    color: white;
+    text-align: center;
+    padding: 24px 0;
+    font-size: 14px;
+    z-index: 99; /* Se asegura que esté por encima del contenido pero debajo del modal */
+    border-top: 1px solid #444;
+    box-sizing: border-box;
+}
+
+.close-ad-btn {
+    position: absolute;
+    top: 50%;
+    right: 15px;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #ccc;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    line-height: 1;
+    padding: 0 5px;
+}
+
+.close-ad-btn:hover {
+    color: white;
+}

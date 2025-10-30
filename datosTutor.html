@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EquiHogar - Datos del Tutor</title>
+    <link rel="stylesheet" href="css/stylesDatosTutor.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="screen-container">
+        <header class="header-content">
+            <a href="elegirRol.html" class="back-link"><i class="fas fa-arrow-left"></i></a>
+            <h2>Datos del Tutor/a</h2>
+        </header>
+
+        <main class="main-content">
+            <form id="tutorRegistrationForm">
+                
+                <div class="input-group">
+                    <label for="nombreCompleto">Nombre y 2 Apellidos</label>
+                    <input type="text" id="nombreCompleto" placeholder="Ej: Juan Pérez Soto" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="fechaNacimiento">Fecha de Nacimiento</label>
+                    <input type="date" id="fechaNacimiento" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="ocupacion">Ocupación de Trabajo</label>
+                    <input type="text" id="ocupacion" placeholder="Ej: Ingeniero/a Informático" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="genero">Género</label>
+                    <select id="genero" required>
+                        <option value="" disabled selected>Selecciona tu género</option>
+                        <option value="femenino">Femenino</option>
+                        <option value="masculino">Masculino</option>
+                        <option value="otro">Otro</option>
+                        <option value="preferNoSay">Prefiero no decir</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="correo">Correo Electrónico</label>
+                    <input type="email" id="correo" placeholder="ejemplo@correo.com" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="contrasena">Contraseña</label>
+                    <input type="password" id="contrasena" placeholder="Mínimo 8 caracteres" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="horarioTrabajo">Horario de Trabajo (Ej: 9:00 a 18:00)</label>
+                    <input type="text" id="horarioTrabajo" placeholder="Ej: 9:00 a 18:00" required>
+                </div>
+
+                <div class="terms-check">
+                    <input type="checkbox" id="acceptTerms" required>
+                    <label for="acceptTerms">Acepto los <a href="#" class="terms-link">Términos y Condiciones</a></label>
+                </div>
+                
+                <button type="submit" class="btn-primary" id="nextPageBtn" disabled>Siguiente</button>
+            </form>
+        </main>
+    </div>
+
+    <script src="js/scriptDatosTutor.js"></script>
+</body>
+</html>

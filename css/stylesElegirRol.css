@@ -1,0 +1,132 @@
+:root {
+    --primary-color: #65b89a; /* Verde principal */
+    --secondary-color: #a8dacd; /* Verde claro */
+    --text-color-dark: #333;
+    --text-color-light: #666;
+    --bg-color-soft: #f0fdf9; /* Fondo muy claro, similar al de la imagen */
+    --bg-color-screen: #f5fcf9; /* Un tono ligeramente más pálido */
+    --white-color: #ffffff;
+    --border-color: #e0e0e0;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f0f0f0;
+}
+
+.screen-container {
+    width: 375px; 
+    height: 812px; 
+    background-color: var(--bg-color-screen); /* Fondo de la pantalla */
+    border-radius: 30px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    color: var(--text-color-dark);
+    text-align: center;
+    position: relative; /* Añadido para que la flecha se posicione respecto a este contenedor */
+}
+
+/* --- Estilos para la flecha de retroceso --- */
+.back-link {
+    position: absolute;             /* Posicionamiento absoluto respecto al .screen-container */
+    top: 35px;                      /* Distancia desde arriba */
+    left: 35px;                     /* Distancia desde la izquierda */
+    font-size: 24px;                /* Tamaño del icono */
+    color: var(--text-color-light); /* Color del icono */
+    text-decoration: none;          /* Quita el subrayado del enlace */
+    z-index: 10;                    /* Asegura que esté por encima de otros elementos */
+}
+
+.back-link:hover {
+    color: var(--text-color-dark);  /* Cambia el color al pasar el mouse */
+}
+
+.father_container{
+    margin-top: 170px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Encabezado y Avatar */
+.profile-header {
+    padding: 60px 20px 40px;
+}
+
+.profile-avatar {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto;
+    border-radius: 50%;
+    overflow: hidden;
+    background-color: var(--secondary-color);
+    box-shadow: 0 0 0 5px var(--white-color);
+}
+
+.profile-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Contenido Principal */
+.main-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 30px;
+}
+
+.btn-role {
+    display: block;
+    width: 100%;
+    max-width: 250px;
+    padding: 15px 0;
+    margin-bottom: 20px;
+    border-radius: 25px;
+    font-size: 18px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+/* Botón Tutor - Estilo Relleno (como el superior en la imagen) */
+.btn-tutor {
+    background-color: var(--secondary-color);
+    color: var(--white-color);
+    border: 2px solid var(--secondary-color);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.btn-tutor:hover {
+    background-color: rgb(114, 174, 157);
+    border-color: var(--primary-color);
+}
+
+/* Botón Hijo - Estilo Borde (como el inferior en la imagen) */
+.btn-child {
+    background-color: transparent;
+    color: var(--primary-color);
+    border: 2px solid var(--secondary-color);
+}
+
+.btn-child:hover {
+    background-color: var(--secondary-color);
+    color: var(--white-color);
+}
+
+.role-description {
+    font-size: 14px;
+    color: var(--text-color-light);
+    margin-top: 30px;
+    padding: 0 20px;
+    line-height: 1.4;
+}

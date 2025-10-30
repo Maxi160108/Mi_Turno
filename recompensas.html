@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Progreso y Recompensas</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/stylesRecompensas.css"> 
+</head>
+<body>
+    <div class="mobile-screen">
+        <header class="app-header">
+            <i class="fas fa-chart-bar header-icon"></i> <div class="header-text">
+                <h2>Progreso Individual</h2>
+                <p>¡El cofre espera su recompensa!</p>
+            </div>
+        </header>
+
+        <main class="reward-center">
+            <div class="chest-focus-card">
+                <h3>Próxima Recompensa</h3>
+                
+                <div class="chest-container large-chest" id="family-chest">
+                    <i class="fas fa-box-open chest-icon level-1"></i>
+                    <div class="chest-info">
+                        <h4>Cofre de Recompensa Familiar 🏆</h4>
+                        <p>Progreso total para el próximo nivel.</p>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar-fill" style="width: 25%;"></div>
+                        </div>
+                        <span class="progress-text">Progreso: 25% (Nivel 1: Pequeño Ayudante)</span>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="btn-details" id="btnRewards">
+                        Ver Recompensas <i class="fas fa-chevron-right"></i>
+                    </button>
+                    <button class="btn-details sanction-btn" id="btnSanctions">
+                        Ver Sanciones <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                </div>
+        </main>
+
+        <nav class="nav-bar">
+            <a href="inicio.html"><i class="fas fa-home nav-icon"></i></a>
+            <a href="#"><i class="far fa-clipboard nav-icon active"></i></a>
+            <a href="perfil.html"><i class="far fa-user nav-icon"></i></a>
+            <a href="progresoFamilia.html"><i class="fas fa-chart-bar nav-icon"></i></a>
+            <a href="foro.html"><i class="far fa-lightbulb nav-icon"></i></a>
+        </nav>
+        </div>
+    
+    <div id="historyModal" class="modal-overlay">
+        <div class="cont-modal">
+            <div class="modal-header">
+                <h3>Historial de Recompensas</h3>
+                <span class="close-button">&times;</span>
+            </div>
+            <ul id="rewardsList" class="rewards-list">
+                <li class="reward-item">
+                    <i class="fas fa-medal reward-icon"></i>
+                    <div class="reward-details">
+                        <p>Día de Pizza Familiar 🍕</p>
+                        <span class="reward-date">Obtenido: 01/Octubre</span>
+                    </div>
+                </li>
+                <li class="reward-item">
+                    <i class="fas fa-gift reward-icon"></i>
+                    <div class="reward-details">
+                        <p>Noche de Películas (Pequeño Ayudante)</p>
+                        <span class="reward-date">Obtenido: 20/Septiembre</span>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="sanctionModal" class="modal-overlay">
+        <div class="cont-modal sanction-content">
+            <div class="modal-header">
+                <h3>Historial de Sanciones</h3>
+                <span class="close-button">&times;</span>
+            </div>
+            <ul id="sanctionsList" class="rewards-list">
+                <li class="reward-item sanction-item">
+                    <i class="fas fa-ban sanction-icon"></i>
+                    <div class="reward-details">
+                        <p>Sin postre por 2 días 🚫</p>
+                        <span class="reward-date">Aplicada: 08/Octubre</span>
+                    </div>
+                </li>
+                <li class="reward-item sanction-item">
+                    <i class="fas fa-skull-crossbones sanction-icon"></i>
+                    <div class="reward-details">
+                        <p>1 hora extra de tarea de hogar</p>
+                        <span class="reward-date">Aplicada: 05/Octubre</span>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="js/rewards.js"></script> 
+</body>
+</html>

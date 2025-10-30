@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuración</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/stylesConfiguracion.css">
+</head>
+<body>
+
+    <div class="mobile-screen">
+        <header class="app-header">
+            <a href="inicio.html" class="back-link"><i class="fas fa-arrow-left back-icon"></i></a>
+            <h1 class="header-title">Configuración</h1>
+        </header>
+
+        <main class="settings-container">
+            
+            <div class="settings-section">
+                <h2 class="section-title">Perfil</h2>
+                <div class="setting-item">
+                    <span>Foto de Perfil</span>
+                    <img src="https://placehold.co/50x50/5da0c3/ffffff?text=J" alt="Avatar" class="settings-avatar">
+                </div>
+                <div class="setting-item">
+                    <span>Nombre de Familia</span>
+                    <span class="value">The Johnsons <i class="fas fa-chevron-right"></i></span>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h2 class="section-title">Notificaciones</h2>
+                <div class="setting-item">
+                    <span>Nuevos consejos</span>
+                    <div class="toggle-switch active" id="toggle-consejos"></div>
+                </div>
+                 <div class="setting-item">
+                    <span>Recordatorios de tareas</span>
+                    <div class="toggle-switch" id="toggle-tareas"></div>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h2 class="section-title">Datos de la cuenta</h2>
+                <div class="setting-item">
+                    <span>Correo Electrónico</span>
+                    <span class="value">johnson@email.com</span>
+                </div>
+                <div class="setting-item">
+                    <span>Miembro desde</span>
+                    <span class="value">Enero 2024</span>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h2 class="section-title">Valoración de la aplicación</h2>
+                <div class="setting-item">
+                    <span>Valora nuestra app</span>
+                    <div class="star-rating">
+                        <i class="far fa-star star" data-value="5"></i>
+                        <i class="far fa-star star" data-value="4"></i>
+                        <i class="far fa-star star" data-value="3"></i>
+                        <i class="far fa-star star" data-value="2"></i>
+                        <i class="far fa-star star" data-value="1"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h2 class="section-title">Agregar Comentario</h2>
+                <div class="comment-section">
+                    <textarea placeholder="Escribe tu comentario aquí..."></textarea>
+                    <button class="submit-btn">Enviar</button>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h2 class="section-title">Cuenta</h2>
+                <div class="setting-item">
+                    <span>Cambiar contraseña</span>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+                <div class="setting-item">
+                    <span>Privacidad</span>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+                <div class="setting-item logout">
+                    <span>Cerrar Sesión</span>
+                </div>
+            </div>
+
+        </main>
+        
+        <nav class="nav-bar">
+            <a href="inicio.html"><i class="fas fa-home nav-icon active"></i></a>
+            <a href="recompensas.html"><i class="far fa-clipboard nav-icon"></i></a>
+            <a href="perfil.html"><i class="far fa-user nav-icon"></i></a>
+            <a href="progresoFamilia.html"><i class="fas fa-chart-bar nav-icon"></i></a>
+            <a href="foro.html"><i class="far fa-lightbulb nav-icon"></i></a>
+        </nav>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const toggles = document.querySelectorAll('.toggle-switch');
+            
+            toggles.forEach(toggle => {
+                toggle.addEventListener('click', () => {
+                    toggle.classList.toggle('active');
+                });
+            });
+
+            const stars = document.querySelectorAll('.star-rating .star');
+            let currentRating = 0;
+
+            stars.forEach(star => {
+                star.addEventListener('click', () => {
+                    currentRating = star.dataset.value;
+                    updateStars(currentRating);
+                });
+
+                star.addEventListener('mouseover', () => {
+                    updateStars(star.dataset.value, true);
+                });
+
+                star.addEventListener('mouseout', () => {
+                    updateStars(currentRating);
+                });
+            });
+
+            function updateStars(rating, isHover = false) {
+                stars.forEach(star => {
+                    if (star.dataset.value <= rating) {
+                        star.classList.remove('far');
+                        star.classList.add('fas', 'selected');
+                    } else {
+                        star.classList.remove('fas', 'selected');
+                        star.classList.add('far');
+                    }
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>
+
